@@ -1,0 +1,28 @@
+version: "3.8"
+
+services:
+  sftpgo:
+    image: ghcr.io/drakkan/sftpgo:latest
+    container_name: sftpgo
+    restart: unless-stopped
+    ports:
+      - "22:22"     # SFTP
+      - "80:80"     # HTTP
+      - "443:443"   # HTTPS
+      - "21:21"     # FTP
+      - "990:990"   # FTPS
+      - "8080:8080" # WebAdmin / WebClient
+    volumes:
+      - sftpgo_data:/srv/sftpgo/data
+      - sftpgo_backups:/srv/sftpgo/backups
+      - sftpgo_config:/etc/sftpgo
+      - sftpgo_lib:/var/lib/sftpgo
+    environment:
+      - SFTPGO_LOG_FILE_PATH=  # Logs a stdout para docker logs
+    user: "1000:1000"
+
+volumes:
+  sftpgo_data:
+  sftpgo_backups:
+  sftpgo_config:
+  sftpgo_lib:
